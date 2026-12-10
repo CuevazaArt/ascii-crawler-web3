@@ -1,6 +1,32 @@
 # Leak Runner — XRPL arcade
 
-Boot a **Node** on the **Securithon Grid**: harvest Drops, seize Relics, slash Exploits — with an Xaman / XRPL economy. Built for educational XRPL consumer-app experiments — not an official Ripple, XRPL Foundation, or Xaman product. **Live play requires a wallet stake** (Testnet or Mainnet depending on config); there is no free demo toggle in the UI.
+> A browser arcade game prototype with an XRP Ledger (XRPL) economy: harvest Drops, seize Relics, slash Exploits on the **Securithon Grid**.
+
+[![CI](https://github.com/CuevazaArt/ascii-crawler-web3/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/CuevazaArt/ascii-crawler-web3/actions/workflows/ci.yml)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-operator%20API-339933?logo=nodedotjs&logoColor=white)
+![XRPL](https://img.shields.io/badge/XRPL-Testnet%20first-23292F?logo=xrp&logoColor=white)
+![Status](https://img.shields.io/badge/status-prototype-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+🇪🇸 **Resumen:** prototipo de juego arcade en el navegador con una economía sobre XRP Ledger (Xaman, pagos y compromisos de puntaje verificados en el ledger). Proyecto educativo; se recomienda usar Testnet.
+
+[Hosted build (GitHub Pages)](https://cuevazaart.github.io/ascii-crawler-web3/)
+
+## Overview
+
+Boot a **Node** on the Securithon Grid and play a maze-arcade run with an Xaman / XRPL economy. Built for educational XRPL consumer-app experiments — not an official Ripple, XRPL Foundation, or Xaman product. **Live play requires a wallet stake** (Testnet or Mainnet depending on config); there is no free demo toggle in the UI.
+
+## Tech stack
+
+- **Client:** vanilla JavaScript (ES modules), canvas pixel art, Web Audio; no build step.
+- **Operator API (`server/`):** Node.js (>= 23.4) with the `xrpl` library and SQLite.
+- **Wallet:** Xaman (OAuth2 PKCE sign-in).
+- **Tests / CI:** `npm test` on GitHub Actions.
+
+## Project status
+
+Prototype. The client-side game is complete enough to play; the live XRPL layer works end to end on Testnet (see the table below), while Payment Channels, NFT mint/burn and skin charges are still simulated. Mainnet use can spend real XRP, so start on Testnet.
 
 **Repository:** [github.com/CuevazaArt/ascii-crawler-web3](https://github.com/CuevazaArt/ascii-crawler-web3) · **[Changelog](CHANGELOG.md)**
 
@@ -31,7 +57,7 @@ See [CHANGELOG.md](CHANGELOG.md) for v0.7.0 UX details (± stake, operator-walle
 
 ## What is real vs. simulated
 
-Honest status of the XRPL layer (important for judges and contributors). The game ships in **sim mode** by default; an operator flips it live via `xrpl-config.js` + the [`server/` operator API](server/README.md).
+Honest status of the XRPL layer (important for reviewers and contributors). The game ships in **sim mode** by default; an operator flips it live via `xrpl-config.js` + the [`server/` operator API](server/README.md).
 
 | Layer | Sim mode (incomplete live config) | Live mode (`xrpl-config.js` + operator API) |
 | --- | --- | --- |
