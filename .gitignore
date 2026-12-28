@@ -10,3 +10,16 @@ server/data/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Seguridad: secretos, variables de entorno y llaves locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+service-account*.json
